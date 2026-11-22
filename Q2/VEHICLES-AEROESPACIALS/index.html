@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicles Aeroespacials · Estudio examen final</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="crumb">MASTER ESEIAAT · Q2</span>
+    <h1>Vehicles Aeroespacials</h1>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button data-view="test" class="on">Test V/F</button>
+    <button data-view="teoria">Teoría</button>
+    <button data-view="stats">Estadísticas</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ═════ TEST ═════ -->
+  <section id="view-test" class="view on">
+    <div id="setup" class="panel">
+      <h2>¿Qué quieres repasar?</h2>
+      <p class="muted">Elige uno, dos o los tres temas. Si eliges varios, las preguntas salen mezcladas.</p>
+      <div id="themePick" class="themes"></div>
+      <div class="row">
+        <label class="muted" for="originSel">Preguntas:</label>
+        <select id="originSel">
+          <option value="all">Todas</option>
+          <option value="exam">Solo de exámenes anteriores</option>
+          <option value="new">Solo nuevas</option>
+          <option value="fails">Solo las que he fallado alguna vez</option>
+        </select>
+      </div>
+      <button id="startBtn" class="primary big">Empezar</button>
+      <p id="poolInfo" class="muted small"></p>
+    </div>
+
+    <div id="quiz" class="panel hidden">
+      <div class="qhead">
+        <span id="qTheme" class="chip"></span>
+        <span id="qSec" class="chip ghost"></span>
+        <span id="qOrigin" class="chip exam hidden"></span>
+        <span class="spacer"></span>
+        <span id="sessionInfo" class="muted small"></span>
+        <button id="stopBtn" class="link">Cambiar temas</button>
+      </div>
+      <p id="qText" class="qtext"></p>
+      <div id="answerBtns" class="answers">
+        <button class="ans v" data-a="1">VERDADERO <kbd>V</kbd></button>
+        <button class="ans f" data-a="0">FALSO <kbd>F</kbd></button>
+      </div>
+      <div id="feedback" class="hidden">
+        <div id="verdict" class="verdict"></div>
+        <p id="expl" class="expl"></p>
+        <p class="muted small" id="qStats"></p>
+        <p class="rate-title">¿Qué tal te ha ido con esta pregunta?</p>
+        <div class="rate">
+          <button data-r="easy" class="r easy">Fácil <small>tarda más en volver</small> <kbd>1</kbd></button>
+          <button data-r="normal" class="r normal">Normal <small>frecuencia normal</small> <kbd>2</kbd></button>
+          <button data-r="hard" class="r hard">Difícil <small>vuelve pronto</small> <kbd>3</kbd></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ TEORÍA ═════ -->
+  <section id="view-teoria" class="view">
+    <div class="subtabs" id="theoryTabs"></div>
+    <article id="theoryBody" class="panel theory"></article>
+  </section>
+
+  <!-- ═════ ESTADÍSTICAS ═════ -->
+  <section id="view-stats" class="view">
+    <div id="statsSummary" class="kpis"></div>
+    <div id="statsThemes" class="panel"></div>
+    <div class="panel">
+      <div class="row wrap">
+        <h2 class="grow">Pregunta a pregunta</h2>
+        <select id="stTheme"></select>
+        <select id="stSort">
+          <option value="failpct">Más falladas (%)</option>
+          <option value="fails">Más falladas (nº)</option>
+          <option value="seen">Más vistas</option>
+          <option value="okpct">Más acertadas (%)</option>
+        </select>
+        <input id="stSearch" type="search" placeholder="Buscar…">
+      </div>
+      <div class="tablewrap"><table id="stTable"></table></div>
+    </div>
+    <div class="panel row wrap">
+      <button id="exportBtn">Exportar progreso</button>
+      <label class="btnlike">Importar progreso<input id="importFile" type="file" accept=".json" hidden></label>
+      <button id="resetBtn" class="danger">Borrar todo el progreso</button>
+      <p class="muted small grow">El progreso se guarda en este navegador. Para pasarlo a otro dispositivo, exporta el archivo aquí e impórtalo allí.</p>
+    </div>
+  </section>
+</main>
+
+<script src="data/teoria.js"></script>
+<script src="data/neu_examenes.js"></script>
+<script src="data/neu_nuevas1.js"></script>
+<script src="data/neu_nuevas2.js"></script>
+<script src="data/neu_nuevas3.js"></script>
+<script src="data/neu_nuevas4.js"></script>
+<script src="data/hid_ele_examenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
